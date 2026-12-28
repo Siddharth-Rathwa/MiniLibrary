@@ -13,7 +13,7 @@ namespace MiniLibrary
         public override void ShowInfo()
         {
             string status = IsBorrowed ? "Borrowed" : "Available";
-            Console.WriteLine($"[{Id}] DVD {Title}, {Duration} min {status}");
+            Console.WriteLine($"[{Id}] DVD {Title}, {Duration} min - {status}");
         }
     }
 }
