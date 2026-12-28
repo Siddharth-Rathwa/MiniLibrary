@@ -13,12 +13,69 @@ class Program
         items.Add(new DVD("3001", "The pusuit of happines", 2026, 90));
         items.Add(new DVD("3002", "Introduction of programming", 2020, 120));
 
-        
 
-        foreach(LibraryItem item in items)
+        bool running = true;
+        while (running)
         {
-            item.ShowInfo();
+            Console.Clear();
+            //menu 
+            Console.WriteLine("== LIBRARY MENU ==");
+            Console.WriteLine("1. Show all items");
+            Console.WriteLine("2. Borrow items");
+            Console.WriteLine("3. Return items");
+            Console.WriteLine("4. Search by title");
+            Console.WriteLine("5. Exit");
+
+            Console.Write("choose an Option: ");
+            string userinput=Console.ReadLine();
+            int.TryParse(userinput, out int choice);
+
+            switch (choice)
+            {
+                case 1:
+                    Console.Clear();
+                foreach(LibraryItem item in items)
+                {
+                        item.ShowInfo();
             
+                }
+                    break;
+
+                //case 2: Borrow item
+                case 2:
+                    Console.WriteLine("coming soon");
+                    break;
+                
+                case 3:
+                    Console.WriteLine("coming soon");
+                    break;
+
+                case 4:
+                    Console.WriteLine("coming soon");
+                    break;
+
+                case 5:
+                    running=false;
+                    break;
+
+                default:
+                    Console.WriteLine("Invalid input!");
+                    break;
+             
+            }
+
+            if (running)
+            {
+                Console.WriteLine();
+                Console.WriteLine("press Enter to goback to the menu!");
+                Console.ReadLine();
+            }
+
+            Console.WriteLine();
         }
+
+
+
+        
     }
 }
