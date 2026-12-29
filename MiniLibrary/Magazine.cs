@@ -14,6 +14,7 @@ namespace MiniLibrary
         {
             string status = IsBorrowed ? "Borrowed" : "Available";
             Console.WriteLine($"[{Id}]: Magazine {Title} issue no{IssueNumber} ({Year}) - {status}");
+
         }
     }
 }

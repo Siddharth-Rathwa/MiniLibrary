@@ -1,4 +1,7 @@
-﻿namespace MiniLibrary;
+﻿using System.Globalization;
+using Microsoft.Extensions.Diagnostics.Tracing;
+
+namespace MiniLibrary;
 
 class Program
 {
@@ -34,16 +37,59 @@ class Program
             {
                 case 1:
                     Console.Clear();
-                foreach(LibraryItem item in items)
-                {
+                    foreach(LibraryItem item in items)
+                    {
                         item.ShowInfo();
             
-                }
+                    }
                     break;
 
                 //case 2: Borrow item
                 case 2:
-                    Console.WriteLine("coming soon");
+
+                    Console.Clear();
+                    Console.WriteLine("== Borrown an item ==");
+
+                    // show the all item
+                    foreach(LibraryItem item in items)
+                    {
+                        item.ShowInfo();
+                    }
+
+                    Console.WriteLine();
+                    //ask the user to get the id
+                    Console.Write("please enter the the Id to borrow the book ");
+                    string userborrow = Console.ReadLine().Trim();
+                    LibraryItem foundItem = null;
+
+                    //find the item
+                    foreach(LibraryItem item in items)
+                    {
+                        if(item.Id== userborrow)
+                        {
+                            Console.WriteLine("item is found");
+                            item.ShowInfo();
+                            foundItem = item;
+                            break;
+                        }
+                    }
+                    if (foundItem == null)
+                    {
+                        Console.WriteLine("no item's is longer available please check the enter Id!");
+                    }
+                    else
+                    {
+                        try
+                        {
+                            foundItem.Borrow();
+                            Console.WriteLine($"You borrowed: {foundItem.Title}");
+                           
+                        }
+                        catch(Exception e)
+                        {
+                            Console.WriteLine("item's was borrowed!");
+                        }
+                    }
                     break;
                 
                 case 3:
