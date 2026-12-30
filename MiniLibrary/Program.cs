@@ -7,7 +7,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        List<LibraryItem> items=new List<LibraryItem>();
+        List<LibraryItem> items = new List<LibraryItem>();
         items.Add(new Book("1001", "AI Engineer & Data Science", 2019, "Darek Michel"));
         items.Add(new Book("1002", "The power of perseverance", 2015, "Angela Dee"));
         items.Add(new Book("1003", "21 law", 2022, "Maxwell Glean"));
@@ -30,68 +30,83 @@ class Program
             Console.WriteLine("5. Exit");
 
             Console.Write("choose an Option: ");
-            string userinput=Console.ReadLine();
+            string userinput = Console.ReadLine();
             int.TryParse(userinput, out int choice);
-
+            bool WaitForEnter = true;
             switch (choice)
             {
+               
                 case 1:
-                    Console.Clear();
-                    foreach(LibraryItem item in items)
                     {
-                        item.ShowInfo();
-            
+                        Console.Clear();
+                        foreach (LibraryItem item in items)
+                        {
+                            item.ShowInfo();
+
+                        }
+                        break;
                     }
-                    break;
 
                 //case 2: Borrow item
                 case 2:
-
-                    Console.Clear();
-                    Console.WriteLine("== Borrown an item ==");
-
-                    // show the all item
-                    foreach(LibraryItem item in items)
                     {
-                        item.ShowInfo();
-                    }
 
-                    Console.WriteLine();
-                    //ask the user to get the id
-                    Console.Write("please enter the the Id to borrow the book ");
-                    string userborrow = Console.ReadLine().Trim();
-                    LibraryItem foundItem = null;
+                        Console.Clear();
+                        Console.WriteLine("== Borrown an item ==");
 
-                    //find the item
-                    foreach(LibraryItem item in items)
-                    {
-                        if(item.Id== userborrow)
+                        // show the all item
+                        foreach (LibraryItem item in items)
                         {
-                            Console.WriteLine("item is found");
                             item.ShowInfo();
-                            foundItem = item;
-                            break;
                         }
-                    }
-                    if (foundItem == null)
-                    {
-                        Console.WriteLine("no item's is longer available please check the enter Id!");
-                    }
-                    else
-                    {
-                        try
+
+                        Console.WriteLine();
+                        bool keepAsking = true;
+                        while (keepAsking)
                         {
-                            foundItem.Borrow();
-                            Console.WriteLine($"You borrowed: {foundItem.Title}");
-                           
+                            //ask the user to get the id
+                            Console.Write("please enter the the Id to borrow the book Or press the enter to exit! ");
+                            string userborrow = Console.ReadLine().Trim();
+                            LibraryItem foundItem = null;
+                            if (string.IsNullOrWhiteSpace(userborrow))
+                            {
+                                keepAsking = false;
+                                WaitForEnter= false;
+                                break;
+                            }
+
+                            //find the item
+                            foreach (LibraryItem item in items)
+                            {
+                                if (item.Id == userborrow)
+                                {
+
+                                    foundItem = item;
+                                    break;
+                                }
+                            }
+                            if (foundItem == null)
+                            {
+                                Console.WriteLine("no item's is longer available please check the enter Id!");
+                            }
+                            else
+                            {
+                                try
+                                {
+                                    foundItem.Borrow();
+                                    Console.WriteLine($"You borrowed: {foundItem.Title}");
+                                    keepAsking = false;
+
+                                }
+                                catch (Exception e)
+                                {
+                                    Console.WriteLine("item's was borrowed!");
+                                }
+                            }
                         }
-                        catch(Exception e)
-                        {
-                            Console.WriteLine("item's was borrowed!");
-                        }
+                        break;
                     }
-                    break;
-                
+
                 case 3:
                     Console.WriteLine("coming soon");
                     break;
@@ -101,16 +116,16 @@ class Program
                     break;
 
                 case 5:
-                    running=false;
+                    running = false;
                     break;
 
                 default:
                     Console.WriteLine("Invalid input!");
                     break;
-             
+
             }
 
-            if (running)
+            if (running && WaitForEnter)
             {
                 Console.WriteLine();
                 Console.WriteLine("press Enter to goback to the menu!");
@@ -122,6 +137,6 @@ class Program
 
 
 
-        
+
     }
 }
