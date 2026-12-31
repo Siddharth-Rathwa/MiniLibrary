@@ -35,7 +35,7 @@ class Program
             bool WaitForEnter = true;
             switch (choice)
             {
-               
+
                 case 1:
                     {
                         Console.Clear();
@@ -71,7 +71,7 @@ class Program
                             if (string.IsNullOrWhiteSpace(userborrow))
                             {
                                 keepAsking = false;
-                                WaitForEnter= false;
+                                WaitForEnter = false;
                                 break;
                             }
 
@@ -97,6 +97,7 @@ class Program
                                     Console.WriteLine($"You borrowed: {foundItem.Title}");
                                     keepAsking = false;
 
+
                                 }
                                 catch (Exception e)
                                 {
@@ -108,9 +109,54 @@ class Program
                     }
 
                 case 3:
-                    Console.WriteLine("coming soon");
-                    break;
+                    {
+                        Console.Clear();
+                        Console.WriteLine("== Return Items ==");
 
+                        bool keepAsking = true;
+                        while (keepAsking)
+                        {
+                            Console.WriteLine();
+                            Console.WriteLine("Enter the ID to return (or press enter to go back)");
+                            string userReturn = Console.ReadLine().Trim();
+                            if (string.IsNullOrWhiteSpace(userReturn))
+                            {
+                                keepAsking = false;
+                                WaitForEnter = false;
+                                break;
+                            }
+
+                            //create the founditem variable
+                            LibraryItem foundReturnitem = null;
+                            foreach (LibraryItem item in items)
+                            {
+                                if (item.Id == userReturn)
+                                {
+                                    foundReturnitem = item;
+                                    break;
+                                }
+                            }
+                            if (foundReturnitem == null)
+                            {
+                                Console.WriteLine("item is not found to return please check the ID!");
+                            }
+                            else
+                            {
+                                try
+                                {
+                                    foundReturnitem.Return();
+                                    Console.WriteLine($"You return {foundReturnitem.Title} successfully ");
+                                    keepAsking = false;
+                                }
+                                catch (Exception e)
+                                {
+                                    Console.WriteLine(e.Message);
+                                }
+                            }
+
+                        }
+                        break;
+                    }
                 case 4:
                     Console.WriteLine("coming soon");
                     break;
@@ -134,9 +180,5 @@ class Program
 
             Console.WriteLine();
         }
-
-
-
-
     }
 }
